@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McNath Exchange - Business Deal Flow Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; }
+        
+        .hero { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.3rem; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .stats-bar { background: #f8f9fa; padding: 40px 20px; text-align: center; }
+        .stats-row { display: flex; justify-content: space-around; flex-wrap: wrap; }
+        .stat { margin: 20px; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: #007bff; display: block; }
+        .stat-label { font-size: 1.1rem; color: #666; }
+        
+        .section { padding: 60px 20px; }
+        .section h2 { font-size: 2.5rem; margin-bottom: 30px; text-align: center; color: #333; }
+        
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 50px 0; }
+        .feature-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { color: #007bff; margin-bottom: 15px; font-size: 1.5rem; }
+        
+        .deal-types { background: #f8f9fa; }
+        .deal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin: 40px 0; }
+        .deal-card { background: white; padding: 25px; border-radius: 10px; border-left: 4px solid #007bff; }
+        .deal-card h4 { color: #333; margin-bottom: 10px; }
+        .deal-value { font-size: 1.2rem; font-weight: bold; color: #28a745; }
+        
+        .cta-section { background: #007bff; color: white; padding: 60px 20px; text-align: center; }
+        .btn { background: white; color: #007bff; padding: 15px 30px; border: none; border-radius: 5px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px; }
+        .btn:hover { background: #f8f9fa; transform: translateY(-2px); transition: all 0.3s; }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        
+        .process-timeline { padding: 40px 0; }
+        .timeline { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .timeline-item { text-align: center; flex: 1; min-width: 200px; margin: 20px 10px; }
+        .timeline-number { background: #007bff; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 15px; }
+        .timeline-item h4 { margin-bottom: 10px; color: #333; }
+        
+        .testimonials { background: #f8f9fa; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0; }
+        .testimonial { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .testimonial-text { font-style: italic; margin-bottom: 20px; font-size: 1.1rem; }
+        .testimonial-author { font-weight: bold; color: #007bff; }
+        .testimonial-company { color: #666; }
+        
+        .membership-tiers { padding: 60px 20px; background: white; }
+        .tiers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0; }
+        .tier-card { background: white; border: 2px solid #e9ecef; border-radius: 10px; padding: 30px; text-align: center; position: relative; }
+        .tier-card.featured { border-color: #007bff; transform: scale(1.05); }
+        .tier-card h3 { font-size: 1.8rem; margin-bottom: 10px; }
+        .tier-price { font-size: 2.5rem; color: #007bff; font-weight: bold; margin: 20px 0; }
+        .tier-features { list-style: none; text-align: left; margin: 20px 0; }
+        .tier-features li { padding: 8px 0; border-bottom: 1px solid #f1f1f1; }
+        .tier-features li:before { content: "✓ "; color: #28a745; font-weight: bold; }
+        
+        .footer { background: #343a40; color: white; padding: 40px 20px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .footer-links a { color: white; text-decoration: none; margin: 0 15px; padding: 5px 0; }
+        .footer-links a:hover { color: #007bff; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .stats-row { flex-direction: column; }
+            .timeline { flex-direction: column; }
+            .timeline-item { margin: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🏢 McNath Exchange</h1>
+            <p>The Premier B2B Deal Flow Platform - Connect Buyers, Sellers, and Capital Nationwide</p>
+            <a href="#join" class="btn">Join the Network</a>
+            <a href="#deals" class="btn btn-secondary">Browse Opportunities</a>
+        </div>
+    </section>
+
+    <!-- Statistics Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-row">
+                <div class="stat">
+                    <span class="stat-number">$2.8B</span>
+                    <span class="stat-label">Total Deal Flow</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">847</span>
+                    <span class="stat-label">Active Listings</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2,341</span>
+                    <span class="stat-label">Verified Members</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">94%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Features -->
+    <section class="section">
+        <div class="container">
+            <h2>🎯 Why McNath Exchange</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🔍 Curated Deal Flow</h3>
+                    <p>Every opportunity is pre-screened by our M&A professionals. No tire kickers, no time wasters - just quality businesses and serious buyers.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Confidential & Secure</h3>
+                    <p>Bank-level security, NDA management, and anonymous browsing protect your sensitive business information throughout the process.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Integrated Financing</h3>
+                    <p>Direct connections to SBA lenders, private equity, and alternative capital sources to ensure deals close successfully.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🤝 Expert Advisory</h3>
+                    <p>McNath Partners M&A advisors guide both sides through valuation, negotiation, and closing to maximize success rates.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Market Intelligence</h3>
+                    <p>Real-time industry multiples, market trends, and comparable transaction data to make informed decisions.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Fast Matching</h3>
+                    <p>AI-powered matching algorithm connects the right buyers with the right opportunities based on industry, size, and strategic fit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deal Types -->
+    <section class="deal-types">
+        <div class="container">
+            <h2>💼 Current Opportunities</h2>
+            <div class="deal-grid">
+                <div class="deal-card">
+                    <h4>Manufacturing - Texas</h4>
+                    <p>Precision manufacturing, 15-year history, strong contracts</p>
+                    <div class="deal-value">$3.2M EBITDA • 5.2x Multiple</div>
+                </div>
+                <div class="deal-card">
+                    <h4>Healthcare Services - Florida</h4>
+                    <p>Multi-location practice, recurring revenue model</p>
+                    <div class="deal-value">$1.8M Revenue • Growth Market</div>
+                </div>
+                <div class="deal-card">
+                    <h4>Technology Platform - Remote</h4>
+                    <p>SaaS platform, 85% recurring revenue, scalable</p>
+                    <div class="deal-value">$2.1M ARR • 6.5x Multiple</div>
+                </div>
+                <div class="deal-card">
+                    <h4>Distribution Business - California</h4>
+                    <p>Established supply chain, blue-chip customers</p>
+                    <div class="deal-value">$4.7M Revenue • Strategic Value</div>
+                </div>
+                <div class="deal-card">
+                    <h4>Professional Services - New York</h4>
+                    <p>Consulting firm, high-margin recurring contracts</p>
+                    <div class="deal-value">$950K EBITDA • Premium Multiple</div>
+                </div>
+                <div class="deal-card">
+                    <h4>E-commerce Platform - National</h4>
+                    <p>Omnichannel retail, proprietary technology stack</p>
+                    <div class="deal-value">$6.3M Revenue • High Growth</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin: 40px 0;">
+                <a href="#browse" class="btn">View All 847 Opportunities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section class="section">
+        <div class="container">
+            <h2>📋 How It Works</h2>
+            <div class="process-timeline">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-number">1</div>
+                        <h4>Apply & Verify</h4>
+                        <p>Complete our qualification process and verification to join the network</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-number">2</div>
+                        <h4>Browse & Match</h4>
+                        <p>Access curated deal flow and get matched with relevant opportunities</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-number">3</div>
+                        <h4>Connect & Review</h4>
+                        <p>Review confidential information and connect directly with counterparties</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-number">4</div>
+                        <h4>Transact & Close</h4>
+                        <p>Complete due diligence and close with integrated advisory and financing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>🗣️ Success Stories</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">"Found the perfect acquisition target in 3 weeks. The vetting process saved us months of searching and the integrated financing made closing seamless."</div>
+                    <div class="testimonial-author">Sarah Chen</div>
+                    <div class="testimonial-company">Strategic Acquirer, PE Fund</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"McNath Exchange delivered exactly what they promised - a confidential, professional exit process that maximized our business value."</div>
+                    <div class="testimonial-author">Mike Rodriguez</div>
+                    <div class="testimonial-company">Sold Manufacturing Business</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"The market intelligence and advisory support made all the difference in negotiating the best terms. Highly recommended."</div>
+                    <div class="testimonial-author">Jennifer Walsh</div>
+                    <div class="testimonial-company">Healthcare Services Buyer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="membership-tiers">
+        <div class="container">
+            <h2>💎 Membership Options</h2>
+            <div class="tiers-grid">
+                <div class="tier-card">
+                    <h3>Explorer</h3>
+                    <div class="tier-price">$297<span style="font-size: 1rem;">/month</span></div>
+                    <ul class="tier-features">
+                        <li>Browse public deal listings</li>
+                        <li>Basic market intelligence reports</li>
+                        <li>Email alerts for new opportunities</li>
+                        <li>Access to financing directory</li>
+                        <li>Monthly market webinars</li>
+                    </ul>
+                    <a href="#join-explorer" class="btn">Start Exploring</a>
+                </div>
+                
+                <div class="tier-card featured">
+                    <h3>Professional</h3>
+                    <div class="tier-price">$897<span style="font-size: 1rem;">/month</span></div>
+                    <ul class="tier-features">
+                        <li>Full access to confidential listings</li>
+                        <li>Direct messaging with counterparties</li>
+                        <li>Detailed financial information</li>
+                        <li>AI-powered opportunity matching</li>
+                        <li>Priority advisory consultations</li>
+                        <li>Advanced market analytics</li>
+                        <li>Deal structuring templates</li>
+                    </ul>
+                    <a href="#join-pro" class="btn">Most Popular</a>
+                </div>
+                
+                <div class="tier-card">
+                    <h3>Enterprise</h3>
+                    <div class="tier-price">$2,497<span style="font-size: 1rem;">/month</span></div>
+                    <ul class="tier-features">
+                        <li>White-label platform access</li>
+                        <li>Dedicated relationship manager</li>
+                        <li>Custom deal sourcing</li>
+                        <li>Exclusive off-market opportunities</li>
+                        <li>Full M&A advisory services</li>
+                        <li>Transaction management</li>
+                        <li>Custom market research</li>
+                        <li>Priority deal processing</li>
+                    </ul>
+                    <a href="#join-enterprise" class="btn">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Access Premium Deal Flow?</h2>
+            <p>Join 2,341 verified professionals already using McNath Exchange to discover, evaluate, and close business opportunities.</p>
+            <a href="#apply" class="btn">Apply for Membership</a>
+            <a href="#demo" class="btn btn-secondary">Schedule Demo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#about">About McNath Exchange</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#contact">Contact</a>
+                <a href="#support">Support</a>
+            </div>
+            <p>&copy; 2026 McNath Exchange. All rights reserved. | A McNath Capital Group Platform</p>
+            <p>🔒 SEC Regulation compliant | FINRA member firm | Equal opportunity marketplace</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate stats on scroll
+        const observerOptions = { threshold: 0.5, rootMargin: '0px 0px -50px 0px' };
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const finalValue = num.textContent;
+                        num.textContent = '0';
+                        animateNumber(num, finalValue);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+
+        function animateNumber(element, finalValue) {
+            const isMonetary = finalValue.includes('$') || finalValue.includes('B') || finalValue.includes('M');
+            const numericValue = parseFloat(finalValue.replace(/[$BMK,%]/g, ''));
+            const suffix = finalValue.replace(/[0-9.,]/g, '');
+            
+            let current = 0;
+            const increment = numericValue / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= numericValue) {
+                    current = numericValue;
+                    clearInterval(timer);
+                }
+                element.textContent = isMonetary ? 
+                    (suffix.includes('$') ? '$' : '') + current.toFixed(suffix.includes('B') || suffix.includes('M') ? 1 : 0) + suffix.replace('$', '') :
+                    Math.floor(current) + suffix;
+            }, 50);
+        }
+
+        // Track engagement for McNath Capital analytics
+        if (typeof window.McNathTracking !== 'undefined') {
+            // Track deal card views
+            document.querySelectorAll('.deal-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const dealTitle = this.querySelector('h4').textContent;
+                    window.McNathTracking.trackEvent('deal_view', {
+                        deal_title: dealTitle,
+                        event_category: 'exchange_engagement'
+                    });
+                });
+            });
+
+            // Track membership tier interest
+            document.querySelectorAll('.tier-card .btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tierName = this.closest('.tier-card').querySelector('h3').textContent;
+                    window.McNathTracking.trackLead('membership_inquiry', 500, {
+                        tier: tierName
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>
